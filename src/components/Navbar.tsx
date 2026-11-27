@@ -5,7 +5,7 @@ import {
 import { Product } from '../data/nativeData';
 import logoImg from '../assets/images/native_foods_logo_transparent.png';
 
-export type NavPage = 'home' | 'products' | 'superfoods' | 'sustainability' | 'contact';
+export type NavPage = 'home' | 'products' | 'superfoods' | 'sustainability' | 'careers' | 'contact';
 
 interface NavbarProps {
   currentLang: 'en' | 'pt';
@@ -64,6 +64,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     {
       id: 'sustainability',
       name: currentLang === 'en' ? 'Sustainability' : 'Sustentabilidade',
+    },
+    {
+      id: 'careers',
+      name: currentLang === 'en' ? 'Careers' : 'Carreiras',
     },
     {
       id: 'contact',

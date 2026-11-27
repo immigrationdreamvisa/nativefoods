@@ -5,7 +5,7 @@ import logoWhiteImg from '../assets/images/native_foods_logo_white.png';
 interface FooterProps {
   currentLang: 'en' | 'pt';
   onOpenLegal: (type: 'privacy' | 'cookies' | 'terms') => void;
-  onNavigate?: (page: 'home' | 'products' | 'superfoods' | 'sustainability' | 'contact') => void;
+  onNavigate?: (page: 'home' | 'products' | 'superfoods' | 'sustainability' | 'careers' | 'contact') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ currentLang, onOpenLegal, onNavigate }) => {
@@ -191,6 +191,15 @@ export const Footer: React.FC<FooterProps> = ({ currentLang, onOpenLegal, onNavi
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
                   {currentLang === 'en' ? 'Food Quality and Safety Policy' : 'Política de Qualidade e Segurança Alimentar'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate ? onNavigate('careers') : null}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
+                  {currentLang === 'en' ? 'Careers & Opportunities' : 'Carreiras & Oportunidades'}
                 </button>
               </li>
             </ul>

@@ -10,6 +10,8 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProductModal } from './components/ProductModal';
 import { LegalModal } from './components/LegalModals';
+import { OfferLetterVerification } from './components/OfferLetterVerification';
+import { CareersPage } from './components/CareersPage';
 import { Product, PRODUCTS } from './data/nativeData';
 import { Sparkles, Leaf, ShieldCheck, ArrowRight } from 'lucide-react';
 
@@ -30,7 +32,9 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const rawHash = window.location.hash.replace('#/', '').replace('#', '').toLowerCase();
-      if (['home', 'products', 'superfoods', 'sustainability', 'contact'].includes(rawHash)) {
+      if (rawHash === 'verify-offer' || rawHash === 'verify') {
+        setActivePage('careers');
+      } else if (['home', 'products', 'superfoods', 'sustainability', 'careers', 'contact'].includes(rawHash)) {
         setActivePage((prev) => (prev === rawHash ? prev : rawHash as NavPage));
       } else if (!rawHash) {
         setActivePage((prev) => (prev === 'home' ? prev : 'home'));
@@ -68,6 +72,8 @@ export default function App() {
         return currentLang === 'en' ? 'Nutrition Science & Harvest' : 'Guia Nutricional & Colheita';
       case 'sustainability':
         return currentLang === 'en' ? 'Sustainability & Ethical Harvest' : 'Sustentabilidade & Compromisso';
+      case 'careers':
+        return currentLang === 'en' ? 'Careers & Opportunities' : 'Carreiras & Oportunidades';
       case 'contact':
         return currentLang === 'en' ? 'Contact & Portugal Hub' : 'Contacto & Sede Portugal';
     }
@@ -276,7 +282,15 @@ export default function App() {
             />
           )}
 
-          {/* SECTION 5: DEDICATED CONTACT SECTION */}
+          {/* SECTION 5: DEDICATED CAREERS SECTION (WITH OFFER LETTER CHECK) */}
+          {activePage === 'careers' && (
+            <CareersPage
+              currentLang={currentLang}
+              onNavigateContact={() => navigateTo('contact')}
+            />
+          )}
+
+          {/* SECTION 6: DEDICATED CONTACT SECTION */}
           {activePage === 'contact' && (
             <ContactSection
               currentLang={currentLang}
