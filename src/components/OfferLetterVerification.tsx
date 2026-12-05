@@ -8,16 +8,12 @@ import {
   Mail,
   Phone,
   Calendar,
-  ExternalLink,
-  Download,
   Loader2,
   FileCheck,
   ShieldCheck,
   Eye,
   Info,
-  Clock,
-  RefreshCw,
-  Sparkles
+  Clock
 } from 'lucide-react';
 
 export interface OfferCompany {
@@ -106,7 +102,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
 
     try {
       const targetCompanyId = companyId.trim() || defaultCompanyId;
-      const endpoint = `https://offer-letter-app-one.vercel.app/api/v1/public/offers?companyId=${encodeURIComponent(
+      const endpoint = `https://offer-letter-app.onrender.com/api/v1/public/offers?companyId=${encodeURIComponent(
         targetCompanyId
       )}&reference=${encodeURIComponent(cleanRef)}`;
 
@@ -236,7 +232,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                 type="text"
                 value={reference}
                 onChange={handleInputChange}
-                placeholder="Enter Reference (e.g. OFF-2026-CZY9LD)"
+                placeholder="Enter Offer Reference Number"
                 disabled={loading}
                 autoFocus
                 className="w-full pl-12 pr-4 py-3.5 bg-slate-950/70 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all font-mono text-sm sm:text-base tracking-wide"
@@ -274,22 +270,8 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
             </button>
           </div>
 
-          {/* Quick reference examples & company toggle */}
-          <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 pt-1 gap-2">
-            <div className="flex items-center gap-2">
-              <span className="text-slate-500">Sample:</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setReference('OFF-2026-CZY9LD');
-                  if (errorMsg) setErrorMsg(null);
-                }}
-                className="font-mono text-indigo-400 hover:text-indigo-300 underline underline-offset-2 transition-colors"
-              >
-                OFF-2026-CZY9LD
-              </button>
-            </div>
-
+          {/* Company ID toggle */}
+          <div className="flex items-center justify-end text-xs text-slate-400 pt-1">
             <button
               type="button"
               onClick={() => setShowAdvanced(!showAdvanced)}
@@ -427,9 +409,6 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                   <span>Document Details</span>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-white truncate" title={offer.file?.originalName}>
-                    {offer.file?.originalName || 'Offer_Letter_Document'}
-                  </p>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-1">
                     <span className="uppercase font-mono font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300">
                       {offer.file?.format || (isPdf(offer.file) ? 'PDF' : 'IMAGE')}
@@ -438,6 +417,9 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                       <span>{formatFileSize(offer.file.size)}</span>
                     )}
                   </div>
+                  <p className="text-xs text-slate-400 mt-2">
+                    Verified official attachment ready for preview below.
+                  </p>
                 </div>
               </div>
 
@@ -462,33 +444,10 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
 
           {/* Document Viewer Section */}
           <div className="bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+            <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div className="flex items-center gap-2.5">
                 <Eye className="w-5 h-5 text-indigo-400" />
                 <h3 className="text-lg font-semibold text-white">Document Preview</h3>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={offer.file?.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs sm:text-sm font-medium transition-all shadow-md shadow-indigo-600/20"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download File</span>
-                </a>
-                <a
-                  href={offer.file?.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg text-xs sm:text-sm font-medium border border-slate-700 transition-all"
-                  title="Open document in a new tab"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>Open Direct</span>
-                </a>
               </div>
             </div>
 
@@ -502,49 +461,37 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                         <iframe
                           src={offer.file.url}
                           title="Offer Letter PDF Document"
-                          className="w-full h-[620px] rounded-xl border-0"
+                          className="w-full h-[600px] rounded-xl border border-slate-800"
                         />
                       </div>
-                      <p className="text-xs text-slate-500 mt-2.5 text-center">
-                        If the embedded PDF does not load in your browser, click "Download File" or "Open Direct" above.
-                      </p>
                     </div>
                   ) : isImage(offer.file) ? (
                     <div className="w-full flex flex-col items-center justify-center p-4 bg-slate-950/70 border border-slate-800 rounded-xl">
                       <img
                         src={offer.file.url}
-                        alt="Offer Letter Document Preview"
-                        className="max-h-[650px] w-auto max-w-full object-contain mx-auto rounded-lg shadow-xl border border-slate-800"
+                        alt="Offer Document"
+                        className="max-h-[600px] w-auto max-w-full object-contain mx-auto rounded-xl shadow"
                         loading="lazy"
                       />
                     </div>
                   ) : (
-                    /* Fallback for other document types or generic URLs */
-                    <div className="w-full rounded-xl border border-slate-800 bg-slate-950/50 p-10 text-center space-y-4">
+                    /* Fallback for other document types */
+                    <div className="w-full rounded-xl border border-slate-800 bg-slate-950/50 p-10 text-center space-y-3">
                       <div className="inline-flex p-4 rounded-full bg-indigo-500/10 text-indigo-400">
                         <FileCheck className="w-10 h-10" />
                       </div>
                       <div>
                         <h4 className="text-base font-semibold text-white">
-                          Official Document Available
+                          Official Document Verified
                         </h4>
                         <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
-                          The document is formatted as{' '}
+                          This verified record is formatted as{' '}
                           <span className="font-mono text-slate-300 uppercase">
-                            {offer.file.format || 'external document'}
+                            {offer.file.format || 'document'}
                           </span>
-                          . Access or download it directly using the button below.
+                          , which cannot be rendered inline in this preview frame.
                         </p>
                       </div>
-                      <a
-                        href={offer.file.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-medium transition-all shadow-md shadow-indigo-600/25"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        <span>Open / Download Document</span>
-                      </a>
                     </div>
                   )}
                 </>
@@ -577,7 +524,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                 Step 1
               </span>
               <p className="text-xs text-slate-300">
-                Locate your Reference ID (e.g. OFF-2026-XXXX).
+                Locate the official Reference Number on your offer letter.
               </p>
             </div>
             <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800/60">
@@ -593,7 +540,7 @@ export const OfferLetterVerification: React.FC<OfferLetterVerificationProps> = (
                 Step 3
               </span>
               <p className="text-xs text-slate-300">
-                Preview verified PDF/Image and download securely.
+                View verified offer details and the embedded document preview.
               </p>
             </div>
           </div>
